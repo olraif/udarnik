@@ -1,4 +1,4 @@
-const CACHE = 'udarnik-pwa-0.3.5-2';
+const CACHE = 'udarnik-pwa-0.3.5-3';
 const files = [
   './', './index.html', './style.css', './app.js', './journey.js', './research.js', './manifest.webmanifest',
   ...['words.json','before.json','after.json','icon-180.png','icon-192.png','icon-512.png','journey_map.webp',
