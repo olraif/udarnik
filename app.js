@@ -205,7 +205,7 @@ function progressPage() {
   });
   const days=new Set(a.map(t=>t.date)).size;
   return heading('Твои результаты','Каждая тренировка — шаг вперёд')+
-    '<div class="actions">'+button('Профиль и настройки','go','settings','secondary')+'</div>'+
+    '<div class="actions">'+button('Настройки','go','settings','secondary')+'</div>'+
     '<div class="grid">'+metric(accuracy(a)+'%','Точность')+metric(a.length,'Ответов')+'</div>'+
     card('<h2>Активность за 7 дней</h2>'+counts.map(d=>'<div class="stats-line"><span>'+d.label+'</span>'+
       meter(d.count,Math.max(10,...counts.map(c=>c.count)),d.label)+'<span>'+d.count+'</span></div>').join(''))+
@@ -217,14 +217,11 @@ function setting(label, key, options) {
     '<option value="'+value+'"'+(value===state[key]?' selected':'')+'>'+name+'</option>').join('')+'</select></label>';
 }
 function settingsPage() {
-  return heading('Профиль',stages[role()].title)+card('<h2>Настройки</h2>'+
+  return heading('Настройки','Управляй своим обучением')+card(
     setting('Тема','theme',[['system','Как на устройстве'],['light','Светлая'],['dark','Тёмная']])+
     setting('Заданий в тренировке','length',[[5,5],[10,10],[15,15]])+
     setting('Ежедневная цель','goal',[[5,5],[10,10],[20,20]])+
-    '<label><input type="checkbox" data-setting="effects" '+(state.effects?'checked':'')+'> Игровые эффекты</label>')+
-    card('<h2>Установка на iPhone</h2><p>Safari → «Поделиться» → «На экран „Домой“». Включи «Открыть как веб-приложение» и нажми «Добавить».</p>')+
-    card('<h2>Научное исследование</h2><p>Две анкеты и два диагностических теста.</p>'+button('Открыть исследование','go','study','secondary'))+
-    card('<h2>Данные на устройстве</h2><p>Прогресс сохраняется в этом браузере.</p>'+button('Удалить данные','reset','','secondary'));
+    '<label><input type="checkbox" data-setting="effects" '+(state.effects?'checked':'')+'> Игровые эффекты</label>');
 }
 
 function newQuiz(list, challenge = null, diagnosticMode = null) {
