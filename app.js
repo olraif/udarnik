@@ -221,7 +221,8 @@ function settingsPage() {
     setting('Тема','theme',[['system','Как на устройстве'],['light','Светлая'],['dark','Тёмная']])+
     setting('Заданий в тренировке','length',[[5,5],[10,10],[15,15]])+
     setting('Ежедневная цель','goal',[[5,5],[10,10],[20,20]])+
-    '<label><input type="checkbox" data-setting="effects" '+(state.effects?'checked':'')+'> Игровые эффекты</label>');
+    '<label><input type="checkbox" data-setting="effects" '+(state.effects?'checked':'')+'> Игровые эффекты</label>')+
+    card('<h2>Данные на устройстве</h2><p>Учебный прогресс и настройки хранятся локально на этом устройстве, в браузере.</p>'+button('Удалить данные','reset','','secondary'));
 }
 
 function newQuiz(list, challenge = null, diagnosticMode = null) {
@@ -357,7 +358,7 @@ document.addEventListener('click',event=>{
     }
     case 'end-result': { const targetPage=result?.returnPage??'home';result=null;navigate(targetPage);break; }
     case 'dismiss-reveal': state.reveal=null;overview=false;save();navigate('map');break;
-    case 'reset': showDialog('<h2>Удалить локальный прогресс?</h2><p>Будут удалены ответы, избранное, костюмы и данные исследования в этом браузере.</p>'+button('Удалить','confirm-reset','','primary full'));break;
+    case 'reset': showDialog('<h2>Удалить локальный прогресс?</h2><p>Будут удалены учебный прогресс, ответы, избранное, костюмы и настройки в этом браузере. Это действие нельзя отменить.</p>'+button('Удалить','confirm-reset','','primary full'));break;
     case 'confirm-reset': state=defaults();save();closeDialog();navigate('home');break;
     default: studyAction(action,value,context);
   }
